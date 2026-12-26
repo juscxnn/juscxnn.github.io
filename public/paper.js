@@ -58,14 +58,13 @@ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isInte
  if(target===contact&&isIntersecting)visited=true
  if(target===home.parentElement&&isIntersecting&&visited){
  visited=false
- if(!motion.matches)home.animate([{transform:'translate(-25vw,9vh)'},{transform:'translate(110vw,-13vh)'}],3200)
+ if(!motion.matches){home.classList.add('airborne'); home.animate([{transform:'translate(-25vw,9vh)'},{transform:'translate(110vw,-13vh)'}],3200).onfinish=()=>home.classList.remove('airborne')}
  }
 }))
 document.querySelectorAll('.hero,#about,#log,#contact').forEach(el=>observer.observe(el))
 const machine=document.querySelector('.press')
 const clips=[...document.querySelectorAll('.records a')]
 clips.forEach((a,i)=>{
- a.style.setProperty('--i',i)
  a.onpointerenter=a.onfocus=()=>{
  machine.querySelector('.sheet text:nth-of-type(2)').textContent=['联合早报','SHENZHEN','TOKYO','SINGAPORE','WAVES'][i]+'  /  '+a.firstChild.textContent
  if(!motion.matches)machine.querySelector('.sheet').animate([{transform:'scaleY(.2)'},{transform:'scaleY(1)'}],360)

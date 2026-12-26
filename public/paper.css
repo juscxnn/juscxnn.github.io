@@ -5,7 +5,7 @@
 .desk output{display:block;text-align:center;font:italic clamp(17px,1.55vw,28px)/1.2 Georgia;min-height:3.6em;padding:0 7%}
 .item{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .32s}
 .item:hover,.item:focus{transform:translateY(-9px) rotate(-4deg)}
-.awake .item,.awake .records a{animation:arrive .68s cubic-bezier(.18,.75,.25,1.12) calc(var(--i)*75ms) backwards}
+.awake .item{animation:arrive .68s cubic-bezier(.18,.75,.25,1.12) calc(var(--i)*75ms) backwards}
 @keyframes arrive{from{opacity:0;transform:translateY(54px) rotate(8deg)}}
 .awake .steam{animation:vapor 3s infinite}
 @keyframes vapor{0%,100%{opacity:0}50%{opacity:.7}100%{transform:translateY(-32px)}}
@@ -19,13 +19,18 @@
 .sheet{transform-origin:299px 228px}
 .awake .sheet{animation:feed 1s .15s backwards}
 @keyframes feed{from{transform:scaleY(.01)}}
-.records a{background:#fff5dc;border:0;border-bottom:1px dashed #958873;box-shadow:0 4px 0 #132d3910;grid-template-columns:55px 1fr 22px;gap:6px;padding:1.45vw 2vw;transition:transform .32s,color .3s}
-.records a:nth-child(odd){rotate:-1deg}
-.records a:nth-child(even){rotate:1deg}
-.records a:hover,.records a:focus{transform:translateX(-3%) rotate(-2deg);position:relative;z-index:1;color:#bd381f}
-.records strong{font-size:clamp(21px,2vw,42px)}
-.records span{grid-area:2/2}
-.records a:after{grid-area:1/3}
+
+.records{display:grid;min-width:0;background:#fff7e1;box-shadow:0 3px 1px #132d3910,0 12px 22px #6644130f}
+.records a{display:grid;grid-template-columns:3.7em minmax(0,1fr) 1.6em;gap:6px 12px;align-items:center;padding:clamp(16px,1.45vw,32px) clamp(16px,1.9vw,42px);min-height:80px;touch-action:manipulation;transition:background-color .18s,color .18s}
+.records a+a{border-top:1px dashed #aa987d}
+.records time{font:clamp(13px,1vw,18px) Label,monospace;grid-area:1/1/3/2}
+.records strong{grid-area:1/2;overflow-wrap:anywhere}
+.records span{grid-area:2/2;font-size:clamp(14px,1.08vw,22px);color:#485650}
+.records i{grid-area:1/3/3/4;justify-self:end;font:normal clamp(22px,1.7vw,30px) Arial,sans-serif;color:#bd381f}
+.records a:focus-visible,.records a:active{color:#a82e17;background:#ffe6ba;outline-offset:-3px}
+@media (hover:hover) and (pointer:fine){
+ .records a:hover{color:#a82e17;background:#ffe6ba}
+}
 #contact,footer{background:#102938;color:#fff1ce;overflow:hidden;position:relative}
 #contact{padding:12vw 5vw}
 #contact h2{font-size:10.5vw;line-height:.93;margin:3vw 0 5vw}
@@ -38,13 +43,13 @@
 @keyframes glide{to{transform:translateY(12%) rotate(6deg)}}
 @keyframes flyIn{0%{transform:translate(-145%,160%) rotate(-65deg) scale(.65);background:#fff1ce;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}40%{background:transparent;clip-path:polygon(0 21%,100% 0,80% 100%,30% 100%)}100%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
 .returnJet{position:absolute;left:0;top:34%;width:9vw;transform:translateX(-25vw);pointer-events:none;z-index:5}
-footer{margin:0;border-color:#fff3}
+footer{margin:0;padding:0 var(--edge) 20px;border-top:1px solid #fff3}footer a{display:flex;align-items:center;min-height:52px}
 @media(max-width:800px){
 #about,#log{display:block}
 #about h2,#log h2{margin-bottom:30px}
 .desk{margin-top:35px}
 .press{max-width:360px;margin:0 auto 26px}
-.records a{padding:18px 12px;grid-template-columns:40px 1fr 18px}
+.records a{padding:18px 14px;grid-template-columns:36px minmax(0,1fr) 20px;column-gap:9px}
 .records span{font-size:13px}
 #contact{padding:51vw 5vw 20vw}
 #contact h2{font-size:15vw;margin:6vw 0 10vw}

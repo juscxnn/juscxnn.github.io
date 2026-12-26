@@ -84,7 +84,7 @@ const jsonLd = JSON.stringify({
           <a href={`mailto:${EMAIL}`}>email</a>
           <a href={LINKS.LINKEDIN} rel="noopener">linkedin</a>
           <a href={LINKS.GITHUB} rel="noopener">github</a>
-          <a href="/" class="play-link">play →</a>
+          <a href="/#work" data-i18n="nav.work">work →</a>
           <button class="toggle theme-btn" onclick="toggleTheme()" aria-label="Toggle color scheme">dark</button>
           <button class="toggle lang" onclick="toggleLang()" title="切换中文">繁中</button>
         </div>
@@ -195,7 +195,7 @@ const jsonLd = JSON.stringify({
         <div class="foot-links">
           <a href="/contact.vcf" download="Justin_Chua.vcf" data-i18n="footer.save">save contact</a>
           <a href="/studies">writing</a>
-          <a href="/">the climb</a>
+          <a href="/" data-i18n="nav.home">home</a>
         </div>
       </footer>
     </div>
@@ -247,7 +247,8 @@ const jsonLd = JSON.stringify({
             "about.site": "静态 · 系统字体 · 极简 JS",
             "footer.copy": "© 蔡献安 · 台北",
             "footer.save": "保存名片",
-            "nav.play": "开始攀爬 →",
+            "nav.work": "作品 →",
+            "nav.home": "首頁",
           },
         };
         var cur = "en";

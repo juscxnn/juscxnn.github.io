@@ -1,101 +1,147 @@
-const brandFiles=['copyscouts.png','ai-starter.jpg','podletter.svg','attiteud.png','thirdlyr.svg','gatekeep.svg',null]
-document.querySelectorAll('#projects button').forEach((btn,i)=>{
- const art=document.createElement('div')
- art.className='identity'
- art.setAttribute('aria-hidden','true')
- const name=btn.querySelector('strong').textContent
- if(i<3){art.classList.add('symbol');art.innerHTML='<img src="logos/'+brandFiles[i]+'" alt="">'+name}
- else if(brandFiles[i])art.innerHTML='<img src="logos/'+brandFiles[i]+'" alt="">'
- else if(i===6)art.innerHTML='<b class="seed"><em></em></b>Traversing Planes'
- else art.textContent=name
- btn.prepend(art)
-})
-document.querySelectorAll('.cities button').forEach((btn,i)=>{
- const [name,img,caption,body]=cities[i]
- btn.onclick=()=>{
-  read('Postcard 0'+(i+1)+' / '+caption,name,body,img)
-  panel.classList.add('post')
-  const art=$('article img')
-  art.alt=caption
-  $('article').insertAdjacentHTML('beforeend','<label for="message">Write a postcard</label><input id="message" maxlength="68" placeholder="Wish you were here." autocomplete="off"><img class="keepsake" alt="Personalised postcard"><a class="hello" id="savePrint" download>Save postcard ↓</a> <a class="hello" href="'+img+'" download>Original print ↓</a><output></output>')
-  const input=$('#message'),proof=document.createElement('canvas'),pen=proof.getContext('2d')
-  proof.width=1672;proof.height=1152
-  function preview(){
-   if(!input.isConnected||!art.naturalWidth)return
-   pen.fillStyle='#f9eed6';pen.fillRect(0,0,1672,1152)
-   pen.drawImage(art,32,32,1608,905)
-   pen.fillStyle='#172f37'
-   pen.font='italic 48px Georgia,serif'
-   const message=input.value.trim()||'Wish you were here.'
-   let lines=['']
-   for(const word of message.split(/\s+/)){
-    const last=lines.length-1
-    if(pen.measureText(lines[last]+' '+word).width>1200&&last===0&&lines[last])lines.push(word)
-    else lines[last]=(lines[last]+' '+word).trim()
-   }
-   lines.forEach((line,k)=>pen.fillText(line,66,1014+k*56,1240))
-   pen.font='24px monospace';pen.fillText('JUSTIN CHUA   /   '+name.toUpperCase()+'   /   0'+(i+1),66,1120)
-   pen.save();pen.translate(1500,1035);pen.rotate(-.19)
-   pen.strokeStyle=pen.fillStyle='#bf482e';pen.lineWidth=4
-   for(const r of [79,88]){pen.beginPath();pen.arc(0,0,r,0,Math.PI*2);pen.stroke()}
-   pen.font='bold 44px Georgia';pen.textAlign='center';pen.fillText(['SIN','HKG','TPE'][i],0,5);pen.font='20px monospace';pen.fillText('AIR MAIL',0,34);pen.restore()
-   try{
-    const link=$('#savePrint')
-    link.href=proof.toDataURL('image/jpeg',.93)
-    link.download=name.replace(' ','-')+'-postcard.jpg'
-    $('.keepsake').src=link.href
-   }catch{
-    $('#savePrint').hidden=true
-    $('.keepsake').src=img
-    $('article output').textContent='Open the hosted site to save your message, or download the original print.'
-   }
-  }
-  art.onload=preview
-  let timer
-  input.oninput=()=>{clearTimeout(timer);timer=setTimeout(preview,90)}
-  input.onchange=()=>{clearTimeout(timer);preview()}
-  preview()
+;(()=>{
+ const files=['copyscouts.png','ai-starter.jpg','podletter.svg','attiteud.png','thirdlyr.svg','gatekeep.svg']
+ const titles=['AI writing · Sold','Low-code AI kit','Newsletters to audio · Sold','Company group','Maritime payments','Venture diligence','Software studio']
+ const codes=['SIN','HKG','TPE']
+ const bg=['#ef815c','#a5bfe6','#93bca0','#e8b8cc','#70b5bb','#ffc05f','#c7bdec']
+ const stamps=[],projects=$('#projects'),cards=[...projects.querySelectorAll('button')],citiesUI=[...document.querySelectorAll('.cities button')]
+ let chosen=0,stampExplicit=false,activeUrl
+ const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const art=path=>{const img=new Image();img.src=path;return img}
+ const ready=img=>img.decode().catch(()=>{})
+ const paper=art('paper.webp'),pics=work.map((a,i)=>art('stickers/'+(i+1)+'.webp'))
+ const prints=cities.map(c=>art(c[1]))
+ const whenReady=Promise.all([document.fonts.load('40px Press'),document.fonts.load('italic 40px Press'),document.fonts.load('20px Label'),document.fonts.load('40px Hand'),ready(paper),...pics.map(ready)])
+ function texture(c,w,h){
+   if(!paper.naturalWidth)return
+   c.save();c.globalCompositeOperation='multiply';c.globalAlpha=.29;c.fillStyle=c.createPattern(paper,'repeat');c.fillRect(0,0,w,h);c.restore()
  }
-})
-panel.addEventListener('close',()=>panel.classList.remove('post'))
-// The folio doubles as an index. The big print follows the focused entry.
-const projects=$('#projects'),cards=[...projects.querySelectorAll('button')]
-const folio=document.createElement('aside')
-folio.className='folio'
-folio.setAttribute('aria-hidden','true')
-projects.before(folio)
-const gallery=document.createElement('div')
-gallery.className='gallery'
-folio.before(gallery)
-gallery.append(folio,projects)
-const tones=['#efaa8f','#cac6f1','#c3dabe','#ffc398','#a8cdd5','#dfcfb6','#f6ba98']
-const verbs=['AI copywriting','Low-code software','Newsletters to podcasts','AI for private equity','Maritime payments','Venture diligence','Software studio']
-let selected=-1
-function selectCard(i){
- if(selected===i)return
- selected=i
- cards.forEach((btn,j)=>btn.classList.toggle('picked',j===i))
- folio.style.backgroundColor=tones[i]
- folio.innerHTML='<span>FIG. 0'+(i+1)+' &nbsp; / &nbsp; 07</span><img src="stickers/'+(i+1)+'.webp" alt=""><em>'+verbs[i]+'</em>'
-}
-cards.forEach((btn,i)=>{
- const token=document.createElement('img')
- token.className='mini'
- token.src='stickers/'+(i+1)+'.webp'
- token.alt=''
- btn.prepend(token)
- btn.addEventListener('pointerenter',()=>selectCard(i))
- btn.addEventListener('focus',()=>selectCard(i))
- btn.addEventListener('click',()=>{
-  const pic=token.cloneNode()
-  pic.className='detail'
-  $('article').prepend(pic)
+ function drawStamp(el,i){
+   const c=el.getContext('2d')
+   c.clearRect(0,0,544,680)
+   c.fillStyle='#fff5dc';c.fillRect(0,0,544,680)
+   c.fillStyle=bg[i];c.fillRect(31,31,482,618)
+   c.fillStyle='#142e39';c.textBaseline='alphabetic';c.textAlign='left'
+   c.font='23px Label, monospace';c.fillText('J. CHUA',54,85)
+   c.textAlign='right';c.font='46px Press, Georgia';c.fillText('0'+(i+1),490,88)
+   c.textAlign='center'
+   if(pics[i].naturalWidth)c.drawImage(pics[i],64,83,416,416)
+   c.font='54px Press, Georgia';c.letterSpacing='-2px'
+   c.fillText(work[i][0],272,559,442)
+   c.letterSpacing='1px';c.font='20px Label, monospace'
+   c.fillText(titles[i].toUpperCase(),272,606,430)
+   texture(c,544,680)
+   c.save();c.globalCompositeOperation='destination-out'
+   for(let a=0;a<=680;a+=34){
+     for(const [x,y] of [[a,0],[a,680],[0,a],[544,a]]){
+       c.beginPath();c.arc(x,y,10,0,Math.PI*2);c.fill()
+     }
+   }
+   c.restore()
+ }
+ function stamp(i){
+   const el=canvas(544,680)
+   el.className='stampArt';el.setAttribute('aria-hidden',true)
+   drawStamp(el,i)
+   whenReady.then(()=>drawStamp(el,i));return el
+ }
+ const detail=()=>{
+   const em=document.createElement('button')
+   em.className='hello'
+   return em
+ }
+ cards.forEach((btn,i)=>{
+   const image=stamp(i);stamps.push(image);btn.prepend(image)
+   btn.style.setProperty('--tilt',[-5,3,-4,5,3,-4,2][i]+'deg')
+   btn.setAttribute('aria-label',work[i][0]+', '+titles[i])
+   btn.addEventListener('click',()=>{
+     chosen=i;stampExplicit=true
+     if(files[i]){
+       const mark=art('logos/'+files[i]);mark.className='logoLink'+([3,4].includes(i)?' darkLogo':'');mark.alt=''
+       $('article').prepend(mark)
+     }
+     const button=detail();button.textContent='Put this stamp on a print ↗'
+     button.onclick=()=>openPrint(2)
+     $('article').append(button)
+   })
  })
-})
-selectCard(0)
-$('#mode').onclick=e=>{
- const compact=gallery.classList.toggle('compact')
- e.currentTarget.setAttribute('aria-pressed',compact)
- e.currentTarget.textContent=compact?'◫   Gallery':'☷   Index'
-}
-$('.stamp').onclick=()=>document.querySelectorAll('.cities button')[Math.max(0,current)].click()
+ projects.insertAdjacentHTML('beforeend','<a class="extra" href="#contact">Your project<br>here? ↗</a>')
+ $('#mode').onclick=e=>{
+   const list=projects.classList.toggle('list')
+   e.currentTarget.setAttribute('aria-pressed',list);e.currentTarget.textContent=list?'View stamps':'View as list'
+ }
+ function openPrint(i){
+   if(!stampExplicit)chosen=[4,2,6][i]
+   const[name,img]=cities[i]
+   if(panel.open)panel.close()
+   panel.classList.add('post')
+   $('#category').textContent='Print room   /   0'+(i+1)
+   $('article').innerHTML='<h3 id="title">From '+name+'<b>.</b></h3><div class="preview"><div class="printCard"><img id="hold" alt="Your finished print"><canvas id="proof" width="1440" height="1800" aria-label="'+name+' personalised travel poster"></canvas></div><div><label for="message">Your caption</label><input id="message" autocomplete="off" maxlength="52" placeholder="Wish you were here."><label>Choose a project stamp</label><div class="stampChoice"></div><a id="download" class="hello" download>Save print ↓</a><a class="hello" href="'+img+'" download>Original art ↓</a><output></output></div></div>'
+   panel.showModal();panel.scrollTop=0
+   const proof=$('#proof'),c=proof.getContext('2d'),input=$('#message'),save=$('#download')
+   const choices=work.map((w,j)=>{
+     const btn=document.createElement('button')
+     btn.setAttribute('aria-label',w[0]);btn.append(stamp(j))
+     btn.onclick=()=>{chosen=j;stampExplicit=true;draw()}
+     $('.stampChoice').append(btn);return btn
+   })
+   let serial=0;function draw(){
+     if(!proof.isConnected)return
+     choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===chosen))
+     c.fillStyle='#fff3d8';c.fillRect(0,0,1440,1800)
+     const ink='#122f39',red='#c93e22'
+     c.fillStyle=ink;c.textAlign='left'
+     c.letterSpacing='3px';c.font='30px Label, monospace'
+     c.fillText('J. CHUA    /    TRAVEL PRINTS',64,96)
+     c.textAlign='right';c.fillText('NO. 0'+(i+1)+'     '+codes[i],1376,96)
+     c.fillRect(64,132,1312,3)
+     c.textAlign='center';c.letterSpacing='-17px'
+     c.font='italic 250px Press, Georgia';c.fillText(name,720,388,1300)
+     c.letterSpacing='0px'
+     const pic=prints[i]
+     if(pic.naturalWidth){
+       const w=1312,h=1004,src=h*pic.naturalWidth/pic.naturalHeight,offset=[.47,.59,.76][i]
+       c.save();c.beginPath();c.rect(64,458,w,h);c.clip()
+       c.drawImage(pic,64-(src-w)*offset,458,src,h);c.restore()
+     }
+     c.fillStyle=ink;c.font='76px Hand, cursive';c.textAlign='left'
+     const line=input.value.trim()||'Wish you were here.'
+     let split=0
+     if(c.measureText(line).width>860){
+       split=line.lastIndexOf(' ',Math.ceil(line.length*.6))
+       if(split<1)split=line.indexOf(' ')
+     }
+     if(split>0){c.fillText(line.slice(0,split),70,1560,855);c.fillText(line.slice(split+1),70,1644,855)}
+     else c.fillText(line,70,1604,855)
+     c.font='25px Label,monospace';c.letterSpacing='3px';c.fillText('JUSTINXA.COM    /    '+work[chosen][0].toUpperCase(),70,1725)
+     c.save();c.translate(1187,1547);c.rotate(.115);c.drawImage(stamps[chosen],-143,-179,286,358);c.restore()
+     c.save();c.translate(1000,1522);c.rotate(-.21);c.strokeStyle=red;c.lineWidth=5
+     for(const r of [95,82]){c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke()}
+     c.textAlign='center';c.fillStyle=red;c.font='50px Label,monospace';c.fillText(codes[i],0,2);c.font='20px Label,monospace';c.fillText('AIR MAIL',0,35)
+     for(let l=0;l<3;l++){c.beginPath();c.moveTo(93,l*17-8);c.bezierCurveTo(152,l*17-36,175,l*17+33,234,l*17-8);c.stroke()}
+     c.restore();texture(c,1440,1800)
+     save.removeAttribute('href')
+     const id=++serial
+     proof.toBlob(blob=>{
+       if(!blob||id!==serial||!proof.isConnected)return
+       if(activeUrl)URL.revokeObjectURL(activeUrl)
+       activeUrl=URL.createObjectURL(blob)
+       save.download='Justin-Chua-'+codes[i]+'-'+work[chosen][0]+'.jpg'
+       save.href=activeUrl
+       const hold=$('#hold')
+       hold.src=activeUrl
+     },'image/jpeg',.96)
+   }
+   Promise.all([whenReady,ready(prints[i])]).then(()=>{
+     if(!proof.isConnected)return
+     if(!prints[i].naturalWidth){$('article output').textContent='The artwork couldn’t load. Try the original art link.';return}
+     draw()
+   })
+   let job=0
+   input.oninput=()=>{cancelAnimationFrame(job);job=requestAnimationFrame(draw)}
+   save.onclick=()=>{$('article output').textContent='You can also press and hold the poster to save it.'}
+ }
+ panel.addEventListener('close',()=>{if(!panel.open){panel.classList.remove('post');if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl=null}}})
+ citiesUI.forEach((b,i)=>b.onclick=()=>openPrint(i))
+ $('.make').onclick=()=>openPrint(current)
+ $('#remix').onclick=()=>openPrint(2)
+})()
