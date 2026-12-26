@@ -1,5 +1,5 @@
 ;(()=>{
- const files=['copyscouts.png','ai-starter.jpg','podletter.svg','attiteud.png','thirdlyr.svg','gatekeep.svg']
+ const files=['copyscouts.png','ai-starter.jpg','podletter.svg','attiteud.png','eighthmark.svg','gatekeep.svg']
  const titles=['AI writing · Sold','Low-code AI kit','Newsletters to audio · Sold','Company group','Maritime payments','Venture diligence','Software studio']
  const codes=['SIN','HKG','TPE']
  const bg=['#ef815c','#a5bfe6','#93bca0','#e8b8cc','#70b5bb','#ffc05f','#c7bdec']
@@ -56,7 +56,7 @@
    btn.addEventListener('click',()=>{
      chosen=i;stampExplicit=true
      if(files[i]){
-       const mark=art('logos/'+files[i]);mark.className='logoLink'+([3,4].includes(i)?' darkLogo':'');mark.alt=''
+       const mark=art('logos/'+files[i]);mark.className='logoLink'+(i===3?' darkLogo':'');mark.alt=''
        $('article').prepend(mark)
      }
      const button=detail();button.textContent='Put this stamp on a print ↗'
