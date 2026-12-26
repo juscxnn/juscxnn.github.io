@@ -15,7 +15,7 @@ async function walk(root: string, dir = root): Promise<string[]> {
   return out;
 }
 
-const CACHEABLE = /\.(html|css|js|png|svg|webmanifest|vcf|ico)$/;
+const CACHEABLE = /\.(html|css|js|png|webp|jpg|svg|webmanifest|vcf|ico)$/;
 
 export default function climbPwa(): AstroIntegration {
   return {

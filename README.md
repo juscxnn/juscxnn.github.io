@@ -6,7 +6,8 @@ Live: https://justinxa.com (Vercel) · https://juscxnn.github.io (GitHub Pages)
 
 ## Routes
 
-- `/` — **The Climb**: a Doodle Jump through the timeline. Auto-bounce, steer with arrows /
+- `/` — Justin Chua’s illustrated portfolio (V10). Static assets live in `public/`.
+- `/climb/` — **The Climb**: a Doodle Jump through the timeline. Auto-bounce, steer with arrows /
   A-D / touch. Platform stamps are milestones; falling restarts the era. Installable PWA,
   works offline after first load. `?auto` enables the autopilot (used by headless smoke tests).
 - `/about/` — the flat spec sheet (SEO + no-JS version of the same content).

@@ -1,238 +1,56 @@
----
-import "../styles/global.css";
-import "../styles/game.css";
-import { EMAIL } from "../data/site";
+<!doctype html><html lang="en" is:raw><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://justinxa.com/"><meta name="description" content="Justin Chua’s projects, notes and illustrated journey through Singapore, Hong Kong and Taipei."><title>Justin Chua — Work, journal & life</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf1da;color:#102c36;font:16px Arial,sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}button:hover,a:hover{color:#c43b21}header,nav,.controls,.links,footer,.line{display:flex;align-items:center;justify-content:space-between}header{padding:2vh 4vw;position:relative;z-index:2;font-size:15px;font-weight:500}nav,.links{gap:2.4vw}.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#ffe5bc;isolation:isolate}.scene{position:absolute;object-fit:cover;object-position:55% 15%;bottom:0;width:100%;height:100%;z-index:-2;transition:opacity .8s}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff7e344,transparent 50%,transparent 78%,#031a28bf)}.sign{width:103px;height:56px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;animation:write 2s ease both}@keyframes write{from{stroke-dashoffset:600}}.hello{border-bottom:1px solid;padding:5px 0}.intro{text-align:center;position:absolute;top:12%;width:100%}h1,h2,h3{font-family:'Times New Roman',serif;font-weight:400;margin:0;letter-spacing:-.065em}h1{font-size:min(12vw,18vh);line-height:1.05}b{color:#c7351a;font-weight:inherit}.intro p{font:italic clamp(19px,1.85vw,34px) Georgia,serif;margin:1.3vh auto;letter-spacing:-.03em}.controls{position:absolute;bottom:4vh;left:4%;right:4%;color:#fff9e9}.meta,small{font:12px monospace;letter-spacing:.09em;text-transform:uppercase}.controls button,.close{border:1px solid;border-radius:50%;width:46px;height:46px;font:24px Georgia}.controls button:hover{background:#fff3dc;color:#142c34}.controls .links{gap:10px}.links span{margin-right:12px}.pin{display:inline-block;background:#ed5332;border-radius:50%;width:9px;height:9px;margin-right:10px}main,footer{width:min(1120px,88%);margin:auto}section{padding-top:110px}h2{font-size:clamp(55px,7vw,104px);margin:18px 0 42px;line-height:1}small{color:#ad391e}.row{display:grid;text-align:left;width:100%;grid-template-columns:6% 42% 47% 5%;align-items:center;border-top:1px solid #102c3655;padding:23px 0;transition:padding .25s}.row:hover{padding-left:10px}.row strong{font:clamp(25px,3vw,44px) Georgia;letter-spacing:-.05em}.row i{font:28px Georgia;text-align:right}.row:last-child{border-bottom:1px solid #102c3655}details{margin-top:25px}summary{cursor:pointer;padding-bottom:20px}.note strong{grid-column:2/4}.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.cities img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:66%;transition:transform .4s}.cities button:hover img{transform:translateY(-7px)}.cities button{text-align:left;font:30px Georgia;letter-spacing:-.04em}.cities .line{margin-top:12px}#about p,dialog p{font:clamp(21px,2.1vw,30px)/1.43 Georgia;max-width:755px;letter-spacing:-.02em;white-space:pre-line}footer{margin-top:90px;padding:32px 0;border-top:1px solid}dialog{background:#faf1da;color:inherit;width:min(720px,94vw);padding:clamp(25px,5vw,70px);border:none;max-height:88svh}dialog::backdrop{background:#061e2bd9}h3{font-size:clamp(42px,5vw,74px);line-height:1;margin-top:32px}dialog p{font-size:21px}dialog img{width:100%;margin-top:20px}
+@media(min-aspect-ratio:17/10){.scene{object-fit:fill}.intro{top:10%}h1{font-size:16vh}.intro p{font-size:3vh}}@media(max-width:760px){header{font-size:13px}.sign{width:66px}nav{gap:14px}.intro{top:16%}h1{font-size:17vw}.intro p{max-width:290px;line-height:1.3}.scene{height:70%;width:100%;left:0;object-fit:cover;object-position:65%;mask-image:linear-gradient(transparent,#000 17%)}.controls{bottom:24px}.controls button{width:39px;height:39px}.meta{font-size:10px}.controls .links{gap:6px}.links span{margin-right:4px}.row{grid-template-columns:10% 80% 10%;gap:6px 0}.row span{grid-row:2;grid-column:2;font-size:14px}.note strong{grid-column:2}.cities{grid-template-columns:1fr}.cities img{aspect-ratio:1.75}section{padding-top:72px}.hello{font-size:12px}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-const description =
-  "A Doodle Jump through Justin Chua's timeline. 2014 police SOC, robotics, maritime, two exits, Clique, Gatekeep, Attiteud. Web and installable as an app.";
-const canonical = new URL("/", Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
-
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="#1C5C3A">${[0, 60, 120, 180, 240, 300]
-  .map((a) => `<ellipse cx="16" cy="8.5" rx="4" ry="7.5" transform="rotate(${a} 16 16)"/>`)
-  .join("")}</g></svg>`;
-const favicon = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
-
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Justin Chua",
-  url: Astro.site?.toString(),
-  email: `mailto:${EMAIL}`,
-  description,
-  jobTitle: "Sales Lead & Product",
-  worksFor: { "@type": "Organization", name: "Clique", url: "https://clique.tech" },
-  founder: [
-    { "@type": "Organization", name: "Gatekeep", url: "https://gatekeep.vc" },
-    { "@type": "Organization", name: "Attiteud", url: "https://attiteud.com" },
-  ],
-  address: { "@type": "PostalAddress", addressLocality: "Taipei" },
-  knowsLanguage: ["en", "zh", "fr"],
-};
-
-const game = {
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  name: "The Climb",
-  description,
-  genre: "Platformer",
-  gamePlatform: "Web browser",
-  applicationCategory: "Game",
-  operatingSystem: "Any",
-  author: { "@type": "Person", name: "Justin Chua", url: Astro.site?.toString() },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-};
-
-const jsonLd = JSON.stringify([person, game]);
----
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>The Climb — Justin Chua</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EC" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14140F" />
-    <meta property="og:title" content="The Climb — Justin Chua" />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="The Climb" />
-    <script type="application/ld+json" set:html={jsonLd} />
-    <script is:inline>
-      (function () {
-        var t = localStorage.getItem("theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      })();
-    </script>
-  </head>
-  <body class="game-body">
-    <main class="stage" id="stage">
-      <div class="col">
-        <canvas id="world" class="world" aria-hidden="true"></canvas>
-
-        <div class="hud">
-          <div class="hud-left">
-            <span class="hud-year" id="hud-year">2014</span>
-            <span class="hud-era" id="hud-era">Police SOC</span>
-          </div>
-          <div class="hud-right">
-            <span class="hud-best-pill"><span id="hud-best">0m</span></span>
-            <button class="icon-btn" id="btn-pause" aria-label="Pause">II</button>
-          </div>
-        </div>
-
-        <div class="rail" aria-hidden="true">
-          <div class="rail-track"><span class="rail-fill" id="rail-fill"></span></div>
-          <div class="rail-ticks" id="rail-ticks"></div>
-        </div>
-
-        <div class="cards" id="cards"></div>
-        <div class="toast" id="toast" role="status" aria-live="polite"></div>
-      </div>
-
-      <section class="overlay" id="screen-start">
-        <div class="screen-in">
-          <p class="eyebrow">TAIPEI · 2014 → NOW</p>
-          <h1 data-i18n="title">The Climb</h1>
-          <p class="lede" data-i18n="subtitle">
-            2014 → now. Auto-bounce. Steer. Every platform is something I did.
-          </p>
-          <p class="bio-line">
-            I build software and get it distributed. Sales lead and product at Clique. Founder of
-            Gatekeep and Attiteud, a holding company for small tech bets.
-          </p>
-          <p class="howto" data-i18n="howto">← → or A / D · touch left / right</p>
-          <div class="actions">
-            <button class="primary" id="btn-start" data-i18n="start">start climbing</button>
-            <a class="ghost js-about" href="/about/" data-i18n="readFlat">read the flat version</a>
-          </div>
-          <div class="mini-row">
-            <span class="mini-label" data-i18n="best">best</span>
-            <span class="mini-value" id="start-best">0m</span>
-            <span class="mini-sep">·</span>
-            <a class="js-studies" href="/studies/" data-i18n="writing">writing</a>
-            <a class="js-github" href="https://github.com/juscxnn" rel="noopener">github</a>
-            <a class="js-linkedin" href="https://linkedin.com/in/justincxa" rel="noopener">linkedin</a>
-            <a class="js-email" href="mailto:jcxa@proton.me" data-i18n="contact">get in touch</a>
-          </div>
-          <div class="toggles">
-            <button class="tog js-lang" data-i18n="langName">繁中</button>
-            <button class="tog js-theme">dark</button>
-            <button class="tog js-sound">sound: off</button>
-            <button class="tog js-install" data-i18n="install" hidden>install app</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="overlay hidden" id="screen-pause">
-        <div class="panel">
-          <p class="eyebrow" data-i18n="paused">paused</p>
-          <h2 data-i18n="climbLog">climb log</h2>
-          <p class="stats" id="pause-stats"></p>
-          <div class="log" id="pause-log"></div>
-          <div class="actions">
-            <button class="primary" id="btn-resume" data-i18n="resume">resume</button>
-            <button class="ghost" id="btn-restart" data-i18n="restart">restart</button>
-          </div>
-          <div class="toggles">
-            <button class="tog js-lang">繁中</button>
-            <button class="tog js-theme">dark</button>
-            <button class="tog js-sound">sound: off</button>
-            <button class="tog js-install" data-i18n="install" hidden>install app</button>
-          </div>
-          <div class="mini-row">
-            <a class="js-about" href="/about/" data-i18n="about">about</a>
-            <a class="js-studies" href="/studies/" data-i18n="allWriting">all writing</a>
-            <a class="js-email" href="mailto:jcxa@proton.me" data-i18n="contact">get in touch</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="overlay hidden" id="screen-finale">
-        <div class="panel finale">
-          <p class="eyebrow">NOW · 2026 · TAIPEI</p>
-          <h2 data-i18n="finaleTitle">You made it.</h2>
-          <p class="lede" data-i18n="finaleSub">Two exits. One holding company. Still shipping.</p>
-          <p class="stats" id="finale-stats"></p>
-          <div class="log" id="finale-log"></div>
-
-          <div class="now-grid">
-            <div class="now-card">
-              <p class="now-name">Gatekeep</p>
-              <p class="now-text" data-i18n="nowGatekeep">
-                AI-native operating system for venture. Pitch the bar, not the network.
-              </p>
-              <div class="now-actions">
-                <button class="code js-copy">JCXA</button>
-                <a class="js-gatekeep" href="https://gatekeep.vc" rel="noopener">gatekeep.vc ↗</a>
-              </div>
-            </div>
-            <div class="now-card">
-              <p class="now-name">Attiteud</p>
-              <p class="now-text" data-i18n="nowAttiteud">
-                Holding company. Owns and builds a portfolio of small tech bets.
-              </p>
-              <div class="now-actions">
-                <a class="js-attiteud" href="https://attiteud.com" rel="noopener">attiteud.com ↗</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-grid">
-            <a class="js-email" href="mailto:jcxa@proton.me">email</a>
-            <a class="js-whatsapp" href="https://wa.me/6588175879" rel="noopener">whatsapp</a>
-            <a class="js-linkedin" href="https://linkedin.com/in/justincxa" rel="noopener">linkedin</a>
-            <a class="js-github" href="https://github.com/juscxnn" rel="noopener">github</a>
-            <a class="js-vcf" href="/contact.vcf" download="Justin_Chua.vcf" data-i18n="saveContact">save contact</a>
-            <a class="js-studies" href="/studies/" data-i18n="allWriting">all writing</a>
-          </div>
-
-          <div class="actions">
-            <button class="primary" id="btn-again" data-i18n="playAgain">climb again</button>
-            <button class="tog js-install" data-i18n="install" hidden>install app</button>
-            <a class="ghost js-about" href="/about/" data-i18n="about">about</a>
-          </div>
-        </div>
-      </section>
-
-      <noscript>
-        <div class="noscript-flat">
-          <h1>Justin Chua</h1>
-          <p>
-            I build software and get it distributed. Sales lead and product at Clique. Founder of
-            Gatekeep and Attiteud, a holding company for small tech bets. Two exits, US$10bn+
-            distributed.
-          </p>
-          <p>
-            2014 police SOC · 2017 robotics sales · 2020 maritime · 2022 CopyScouts exit 14x · 2024
-            Podletter exit 7x · 2025 Clique · 2026 Gatekeep + Attiteud
-          </p>
-          <p>
-            <a href="/about/">About</a> · <a href="/studies/">Writing</a> ·
-            <a href="mailto:jcxa@proton.me">Email</a> ·
-            <a href="https://linkedin.com/in/justincxa">LinkedIn</a> ·
-            <a href="https://github.com/juscxnn">GitHub</a>
-          </p>
-        </div>
-      </noscript>
-    </main>
-
-    <script>
-      import "../game/main";
-    </script>
-  </body>
-</html>
+.journey{height:310svh}.hero{position:sticky;top:0;min-height:0;background:#ffe6bd url(singapore.webp) center/cover}
+canvas,.air{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.air{overflow:hidden;pointer-events:none}.air svg{position:absolute;animation:soar 27s linear infinite}.air path{transform-origin:center;animation:flap 1.5s ease-in-out infinite alternate}
+@keyframes soar{from{transform:translateX(106vw)}to{transform:translateX(-15vw) translateY(-5vh)}}@keyframes flap{to{transform:scaleY(-.42)}}
+.spark{position:absolute;height:1.5px;background:#fff1bb;animation:shine 3s ease-in-out infinite;opacity:0}
+@keyframes shine{50%{opacity:.85;transform:translateX(9px) scaleX(1.6)}}
+.hero:after{background:linear-gradient(#fff7e344,transparent 48%,transparent 79%,#031a28df)}
+.track{position:absolute;left:50%;transform:translateX(-50%);width:23vw;max-width:360px;border-top:1px dashed #fff9;display:flex;justify-content:space-between;align-items:center;height:1px}
+.track i{border-radius:100%;background:#fff;width:6px;height:6px}.track em{font:20px Arial;position:absolute;transform:translate(-50%,-1px);color:#ff6039;text-shadow:0 1px 3px #162b34}
+@media(max-aspect-ratio:1/1){.intro{top:13%}.intro p{max-width:66vw}.track{left:59%;width:24vw}.controls{bottom:5vh}}
+@media(max-height:540px){header{padding:0 4vw}.sign{height:36px}.intro{top:10%}h1{font-size:15vh}.intro p{font-size:3.6vh;max-width:none}}
+@media(prefers-reduced-motion:reduce){.air{display:none}.journey{height:220svh}}
+</style><link rel="stylesheet" href="studio.css?v=8">
+<link rel="stylesheet" href="paper.css">
+<div class="journey" id="top"><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="hero">
+<div class="world" role="img" aria-label="From Singapore’s container ships to Hong Kong’s Star Ferry and the hills of Taipei"></div><div class="air" aria-hidden="true"></div>
+<header><a href="#top" aria-label="Justin Chua home"><svg class="sign" viewBox="0 0 150 80"><path d="M7 30Q62 4 63 10C59 30 35 81 14 70S69 31 55 46S58 58 67 43Q57 65 82 39L78 52L95 25L82 53Q107 33 96 50Q117 28 108 48Q122 39 135 38M61 35L116 27M42 66Q80 53 143 51"/></svg></a>
+<nav><a href="#work">Work</a><a href="#journal">Notes</a><a href="#life">Places</a><a href="#about">About</a></nav><a class="hello" href="#hire">Hire me ↗</a></header>
+<div class="intro"><h1>Justin Chua<b>.</b></h1><p>I’m a builder from Singapore. I started in maritime tech.</p></div>
+<div class="intro" hidden><h2>Hong Kong<b>.</b></h2><p>I helped e-PORT expand into the Greater Bay Area.</p></div>
+<div class="intro" hidden><h2>Taipei<b>.</b></h2><p>These days I build software and design websites.</p></div>
+<button class="stamp" aria-label="Make a postcard from this city"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal" d="M60,60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="37"/><text><textPath href="#seal" textLength="267">MAKE A POSTCARD ✳ MAKE A POSTCARD ✳ </textPath></text></svg><img src="stickers/8.webp" alt=""></button><div class="controls"><div class="meta"><span class="pin"></span><span id="place">Singapore</span></div>
+<div class="track" aria-hidden="true"><i></i><i></i><i></i><em>➤</em></div><span id="count" class="meta">01 / 03</span></div></div></div>
+<main>
+<section id="work"><div class="worktop"><h2>Things I’ve built<b>.</b></h2><button id="mode" aria-pressed="false">☷ &nbsp; Index</button></div><div id="projects"></div></section>
+<section id="hire"><small>Freelance</small><h2>Let’s build together<b>.</b></h2><img src="stickers/9.webp" alt=""><p>Web design, development and product prototypes.</p><a class="hello" href="https://t.me/yolokinggggg">Tell me about your project ↗</a></section>
+<section id="journal"><small>Journal</small><h2>Notes<b>.</b></h2><div id="notes"></div></section>
+<section id="life"><small>Places</small><h2>Postcards<b>.</b></h2><p>Pick a city, write a note, take it with you.</p><div class="cities"></div></section>
+<section id="about"><div><small>About</small>
+<h2>I like making things<b>.</b></h2>
+<p>I’ve designed graphics, worked as a tattoo artist and learned plumbing from the guy we hired to fix our pipes.</p>
+<p>In Singapore, I worked in maritime sales at e-PORT. These days the things I make mostly live on a screen.</p>
+<p>I went to junior high in Paris. Now I split my time between Hong Kong and Taipei.</p>
+<div class="byline"><a href="https://www.linkedin.com/in/justincxa/">LinkedIn ↗</a><a href="https://elxa.io">Former employer · Elxa ↗</a></div></div><div class="desk"></div>
+</section>
+<section id="log"><small>In print & on stage</small>
+<h2>From the archives<b>.</b></h2><div class="press"></div>
+<div class="records">
+<a href="https://www.zaobao.com.sg/news/singapore/story20240102-1459510"><time>2024</time><strong>From tattooing to maritime tech</strong><span>联合早报 · Interview in Chinese</span></a>
+<a href="https://www.linkedin.com/posts/justincxa_last-week-i-had-the-privilege-of-representing-activity-7188481402823184384-xw5r"><time>2024</time><strong>Pitching e-PORT in Shenzhen</strong><span>Marine Economy finals · Third prize</span></a>
+<a href="https://sushitech-startup.metro.tokyo.lg.jp/2024/en/challenge2024/"><time>2024</time><strong>SusHi Tech Challenge Tokyo</strong><span>e-PORT · Finalist</span></a>
+<a href="https://pfan.net/news/winners-of-ipitchaces2023-showcase-cutting-edge-innovations-in-clean-energy/"><time>2023</time><strong>Asia Clean Energy Summit</strong><span>e-PORT · Best Scalable Start-up</span></a>
+<a href="https://www.ssa.org.sg/wp-content/uploads/2023/01/WAVES-Q3-4-2022.pdf#page=21"><time>2022</time><strong>How I got into shipping</strong><span>Singapore Shipping Association · PDF</span></a>
+</div></section>
+<section id="contact"><div class="flight"></div><small>Say hello</small><h2>What are you<br>building<i>?</i></h2><div class="byline"><a href="https://t.me/yolokinggggg" target="_blank" rel="noopener">Message me on Telegram ↗</a><a href="https://www.linkedin.com/in/justincxa/">LinkedIn ↗</a></div></section>
+</main><footer><span>© Justin Chua 2026</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><div class="line"><small id="category"></small><button class="close" aria-label="Close" onclick="panel.close()">×</button></div><article></article></dialog>
+<script src="content.js?v=10"></script>
+<script src="studio.js?v=10"></script><script src="journey.js?v=8"></script><script src="paper.js"></script></html>
