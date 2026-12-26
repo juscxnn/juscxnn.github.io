@@ -17,7 +17,8 @@ small,.legend,.sectionline,#mode,#remix,.close,.marks{font:normal clamp(11px,1vw
 small{display:block;margin-bottom:2.6vw}
 .line,.header,.legend,.sectionline,footer{display:flex;align-items:center;justify-content:space-between}
 .mat{background-color:#103b41;color:var(--white);background-image:linear-gradient(#f4ffd80d 1px,transparent 1px),linear-gradient(90deg,#f4ffd80d 1px,transparent 1px),url(paper.webp);background-blend-mode:normal,normal,soft-light;background-size:42px 42px,42px 42px,440px auto;background-position:center top}
-.journey{height:465svh;position:relative}
+.journey{--travel:265svh;--rest:60svh;position:relative;height:calc(var(--travel) + var(--rest) + 200svh)}
+.taipei-stop{position:absolute;top:var(--travel);height:var(--rest);pointer-events:none}
 .pinned{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
 .hero,.frame,.print,.world,.landing,.sidebits,.pile,.pile div,.flock{position:absolute;inset:0}
 .hero{color:var(--ink);will-change:transform;isolation:isolate}

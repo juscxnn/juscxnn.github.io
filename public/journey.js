@@ -1,6 +1,6 @@
 let current=0
 ;(()=>{
- const stage=$('.journey'),windowBox=$('.pinned'),hero=$('.hero'),desk=$('.landing')
+ const stage=$('.journey'),taipei=$('.taipei-stop'),windowBox=$('.pinned'),hero=$('.hero'),desk=$('.landing')
  const [sg,hk]=document.querySelectorAll('.pile div'),copy=$('.deskcopy'),extras=$('.sidebits')
  const make=$('.make'),remix=$('#remix'),topbar=$('.header'),legend=$('.legend'),number=$('#counter'),place=$('#location'),line=$('.lineup i')
  const reduce=matchMedia('(prefers-reduced-motion:reduce)'),portrait=matchMedia('(max-aspect-ratio:4/5)')
@@ -12,7 +12,7 @@ let current=0
  const surface=$('.ocean'),ink=surface.getContext('2d')
  const sun=$('.sunDisc'),ridge=$('.ridge'),glow=$('.glow'),bridge=$('.bridge')
  const towns=[...world.querySelectorAll('.town')],fleet=[...world.querySelectorAll('.carrier')],branches=[...world.querySelectorAll('.bough')]
- let W,H,S,L,range,origin,frame=0,target=0,progress=0,last=0
+ let W,H,S,L,arrival,departure,origin,frame=0,target=0,progress=0,last=0
 function makeSea(){
  surface.width=1800;surface.height=390
  let seed=17
@@ -165,7 +165,7 @@ function tick(t){
  frame=0
  const dt=Math.max(4,Math.min(50,t-last||16.67))
  last=t
- // A continuous time-based response. No forced pauses or position resets.
+ // Smooth the journey without intercepting wheel, touch or keyboard input.
  const diff=target-progress
  progress+=diff*(1-Math.exp(-dt/93))
  if(Math.abs(diff)<.00015)progress=target
@@ -175,14 +175,41 @@ function tick(t){
 function queue(){if(!frame){last=performance.now()-16.67;frame=requestAnimationFrame(tick)}}
 
 function destination(){
- // First 265svh use the original two-leg travel curve. The desk starts only at Taipei.
+ // Keep the city motion and the desk pullback independent of the Taipei rest.
  const y=scrollY-origin
- if(y>range)return 2+clamp((y-range)/H)
- const raw=2*clamp(y/range)
+ if(y>=arrival)return 2+clamp((y-departure)/H)
+ const raw=2*clamp(y/arrival)
  return raw-.126*Math.sin(raw*2*Math.PI)
 }
+// Only a wheel or swipe that crosses the entire rest in one quick motion
+// can use this brake. A new gesture, a reversal or a link always wins.
+let previousY=0,brakeUntil=0,gestureActive=false
+function release(){
+ gestureActive=false
+ brakeUntil=0
+}
+function gesture(e){
+ if(reduce.matches||e.ctrlKey||(e.type==='wheel'&&e.deltaY<=0))return release()
+ if(previousY<arrival)gestureActive=true
+}
+window.addEventListener('wheel',gesture,{passive:true,capture:true})
+window.addEventListener('touchmove',gesture,{passive:true,capture:true})
+window.addEventListener('scrollend',release)
+window.addEventListener('pointerdown',release,{passive:true})
+window.addEventListener('keydown',release)
+window.addEventListener('click',release,true)
 function measure(){
  if(reduce.matches)return
+ const now=performance.now(),y=scrollY-origin
+ if(y<previousY)release()
+ if(gestureActive&&previousY<arrival&&y>=arrival)brakeUntil=now+560
+ previousY=y
+ if(y>departure&&now<brakeUntil){
+   // Absorb excess momentum once, within the visually identical stretch.
+   release()
+   previousY=Math.round(arrival+(departure-arrival)*.55)
+   window.scrollTo({top:origin+previousY,behavior:'instant'})
+ }
  target=destination()
  if(target!==progress)queue()
 }
@@ -206,7 +233,10 @@ function resize(){
  H=still?area.firstElementChild.clientHeight:windowBox.clientHeight
  S=Math.min(H*1.185,Math.max(W*1.06,H*.82));L=Math.max(W,H*.71)
  origin=stage.offsetTop
- range=stage.offsetHeight-2*H
+ arrival=taipei.offsetTop
+ departure=arrival+taipei.offsetHeight
+ previousY=scrollY-origin
+ release()
  world.style.setProperty('--span',S+'px')
  world.style.setProperty('--near',L+'px')
  lastCopy=-1;previousReveal=-1
