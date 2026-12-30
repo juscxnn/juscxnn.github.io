@@ -9,10 +9,10 @@ const work=[
 ['CopyScouts','Exited','My first exit. I built an AI writing tool for small businesses. After it was acquired, I wanted to make it easier for someone else to launch their first product. That became AI Starter.'],
 ['AI Starter','A low-code AI starter kit','I kept thinking about what I would have wanted on day one of CopyScouts. AI Starter gave founders a working foundation for an AI business that they could customise and launch. That left more time to figure out who would actually pay for it.'],
 ['Podletter','Exited','Podletter turned email newsletters into podcasts. It was my second exit.'],
-['Attiteud','A home for my companies','Attiteud brings together the companies I build, including Gatekeep. It also works with private equity teams on AI operations.'],
+['Attiteud','Independent software group','Attiteud owns and operates software businesses from Hong Kong. Its advisory practice builds AI tools for companies backed by private equity.'],
 ['Eighth Mark','Payments for maritime commerce','A ship calls at a port. Someone needs to approve a bill, reserve the money, pay an agent and reconcile the final invoice. Eighth Mark is my attempt to connect those steps.\n\nThe interesting test is what happens when a credit note arrives after the payment has gone out.'],
 ['Gatekeep','Due diligence for founders and investors','I built Gatekeep to help founders check which funds fit their company and organise the evidence behind their claims. Investors use it to review deals against their own criteria and track what’s changed since the last conversation.'],
-['Traversing Planes','Building and buying small software businesses','I’m exploring what it would take to take over a small software product from a founder who wants to move on. I’m particularly interested in products with regular customers and an owner who still answers every support ticket.'],
+['Traversing Planes','Building and buying small software businesses','Traversing Planes is Attiteud’s software studio. It builds new products, acquires software with paying customers and partners with founders to grow their businesses.'],
 ]
 const links={Podletter:'https://www.podletter.io/',"AI Starter":"https://www.producthunt.com/products/ai-starter-an-ai-biz-in-a-box",Attiteud:'https://attiteud.com','Eighth Mark':'https://thirdlyr.vercel.app',Gatekeep:'https://gatekeep.vc','Traversing Planes':'https://traversingplanes.com'}
 const journal=[
