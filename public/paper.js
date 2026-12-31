@@ -62,6 +62,11 @@ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isInte
  }
 }))
 document.querySelectorAll('.hero,#about,#log,#contact').forEach(el=>observer.observe(el))
+// Deal the stickers onto the page as they come into view, including on touchscreens.
+const minis=new IntersectionObserver(entries=>{
+ entries.forEach(({target,isIntersecting,intersectionRatio})=>target.classList.toggle('on-paper',isIntersecting&&intersectionRatio>=.24))
+},{threshold:.24})
+document.querySelectorAll('.mini-projects a,.fun-heading').forEach(el=>minis.observe(el))
 const machine=document.querySelector('.press')
 const clips=[...document.querySelectorAll('.records a')]
 clips.forEach((a,i)=>{
