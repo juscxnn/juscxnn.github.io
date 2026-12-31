@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { studies } from "../data/studies";
 import { EMAIL, LINKS } from "../data/site";
+import { miniProjects } from "../data/miniProjects";
 
 const recent = [...studies]
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -13,7 +14,7 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 const favicon = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 
 const description =
-  "I build software and get it distributed. Sales lead and product at Clique. Founder of Gatekeep and Attiteud, a holding company for small tech bets.";
+  "I build software and get it distributed. Sales lead and product at Clique. Founder of Gatekeep and Attiteud, a Hong Kong software group.";
 const ogImage = "https://www.justinxa.com/share/print-room-v1.jpg";
 const canonical = new URL("/about/", "https://www.justinxa.com");
 
@@ -64,6 +65,10 @@ const jsonLd = JSON.stringify({
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="Justin Chua. Singapore, Hong Kong and Taipei. A cargo ship passes the Singapore skyline at sunset." />
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    <style>
+      .cols .k { white-space: normal; }
+      .v > a, .v > .code { margin-inline-start: .35em; }
+    </style>
     <script type="application/ld+json" set:html={jsonLd} />
     <script>
       (function () {
@@ -104,8 +109,8 @@ const jsonLd = JSON.stringify({
           <p class="eyebrow" data-i18n="hero.eyebrow">TAIPEI · SG · HK · TW · EN ZH FR</p>
           <h1 data-i18n="hero.headline">I build software and get it distributed.</h1>
           <p class="bio" data-i18n="hero.bio">
-            Sales lead and product at Clique. Founder of Gatekeep and Attiteud, a holding company for
-            small tech bets. Two exits, US$10bn+ distributed.
+            Sales lead and product at Clique. Founder of Gatekeep and Attiteud, a Hong Kong
+            software group. Two exits, US$10bn+ distributed.
           </p>
           <p class="timeline" data-i18n="timeline">
             2014 police SOC · 2017 robotics sales · 2020 maritime · 2022 CopyScouts exit 14x · 2024
@@ -118,32 +123,29 @@ const jsonLd = JSON.stringify({
             <p class="block-label" data-i18n="label.now">now</p>
             <div class="rows">
               <div class="row">
-                <span class="k">Gatekeep</span>
+                <a class="k" href={LINKS.GATEKEEP}>Gatekeep ↗</a>
                 <span class="v">
                   <span data-i18n="now.gatekeep"
-                    >AI-native operating system for venture. Pitch the bar, not the network.</span
+                    >Founders check investor fit and prepare evidence. Investors review deals against their own criteria.</span
                   >
                   <button class="code" onclick="copyCode(this)" title="copy code JCXA">JCXA</button>
-                  <a href={LINKS.GATEKEEP} rel="noopener">gatekeep.vc ↗</a>
                 </span>
               </div>
               <div class="row">
-                <span class="k">Attiteud</span>
-                <span class="v">
-                  <span data-i18n="now.attiteud"
-                    >Holding company. Owns and builds a portfolio of small tech bets.</span
-                  >
-                  <a href={LINKS.ATTITEUD} rel="noopener">attiteud.com ↗</a>
-                </span>
+                <a class="k" href={LINKS.ATTITEUD}>Attiteud ↗</a>
+                <span class="v" data-i18n="now.attiteud">A Hong Kong software group that runs products and builds AI tools for companies backed by private equity.</span>
               </div>
               <div class="row">
-                <span class="k">Clique</span>
-                <span class="v">
-                  <span data-i18n="now.clique"
-                    >Sales lead + product. Airdrops and distribution tooling.</span
-                  >
-                  <a href={LINKS.CLIQUE} rel="noopener">clique.tech ↗</a>
-                </span>
+                <a class="k" href={LINKS.TRAVERSING_PLANES}>Traversing Planes ↗</a>
+                <span class="v" data-i18n="now.studio">Attiteud’s studio builds and buys software products and partners with founders to grow them.</span>
+              </div>
+              <div class="row">
+                <a class="k" href={LINKS.EIGHTH_MARK}>Eighth Mark ↗</a>
+                <span class="v" data-i18n="now.eighth">Helps shipping teams approve port expenses, pay agents and reconcile invoices.</span>
+              </div>
+              <div class="row">
+                <a class="k" href={LINKS.CLIQUE}>Clique ↗</a>
+                <span class="v" data-i18n="now.clique">I lead sales and work on products for airdrops and token distribution.</span>
               </div>
             </div>
           </section>
@@ -162,9 +164,13 @@ const jsonLd = JSON.stringify({
                 <span class="k num">2 exits</span>
                 <span class="v">
                   <span data-i18n="rec.1"
-                    >CopyScouts 14x · Podletter 7x · AI Starter #2 on Product Hunt.</span
+                    >CopyScouts, an AI writing tool (14x), and Podletter, which turned newsletters into podcasts (7x).</span
                   >
                 </span>
+              </div>
+              <div class="row">
+                <span class="k num">#2</span>
+                <span class="v" data-i18n="rec.starter">on Product Hunt for AI Starter, a low-code kit for launching AI products.</span>
               </div>
               <div class="row">
                 <span class="k num">US$10bn+</span>
@@ -175,6 +181,18 @@ const jsonLd = JSON.stringify({
             </div>
           </section>
         </div>
+
+        <section class="block" aria-labelledby="mini-apps">
+          <p class="block-label" id="mini-apps" data-i18n="label.apps">mini apps</p>
+          <div class="rows">
+            {miniProjects.map(({ id, name, description, url, zh }) => (
+              <div class="row">
+                <a href={url} class="k">{name} ↗</a>
+                <span class="v" data-i18n={`app.${id}`} data-zh={zh}>{description}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section class="block" aria-label="Writing">
           <p class="block-label" data-i18n="label.writing">writing</p>
@@ -235,25 +253,29 @@ const jsonLd = JSON.stringify({
       (function () {
         var M = {
           zh: {
-            "hero.eyebrow": "台北 · 新加坡 · 香港 · 台湾 · 中英法",
-            "hero.headline": "我做软件，并把它分发出去。",
+            "hero.eyebrow": "台北 · 新加坡 · 香港 · 台灣 · 中英法",
+            "hero.headline": "我開發軟體，也負責把產品推向市場。",
             "hero.bio":
-              "Clique 销售主管 + 产品。Gatekeep 与 Attiteud 创始人；Attiteud 是一家控股公司，持有并打造小型科技投资组合。两次退出，100 亿美元+ 分发。",
+              "在 Clique 負責銷售與產品，創辦了 Gatekeep 與香港軟體集團 Attiteud。兩次出售公司，累計發放代幣價值超過 100 億美元。",
             timeline:
-              "2014 警察特勤 · 2017 机器人销售 · 2020 海事 · 2022 CopyScouts 14x 退出 · 2024 Podletter 7x 退出 · 2025 Clique · 2026 Gatekeep + Attiteud",
-            "label.now": "现在",
-            "label.receipts": "业绩",
-            "label.writing": "写作",
-            "label.about": "关于",
-            "now.gatekeep": "面向风投的 AI 原生操作系统。对标真实投资人门槛，不靠人脉。",
-            "now.attiteud": "控股公司。持有并打造小型科技投资组合。",
-            "now.clique": "销售主管 + 产品。空投与分发工具。",
-            "rec.0": "新加坡港务市场数字化 · elxa。",
-            "rec.1": "CopyScouts 14x · Podletter 7x · AI Starter #2 PH。",
-            "rec.2": "Clique 两年内分发 100 亿美元+ 代币。",
-            "about.certs": "AI4I · CrewAI · UX 设计 · IBMI · CDMS",
-            "about.stack": "TypeScript · React · Node · Python · Postgres · LLM 管线",
-            "about.site": "静态 · 系统字体 · 极简 JS",
+              "2014 警察特勤 · 2017 機器人銷售 · 2020 海事 · 2022 出售 CopyScouts 14x · 2024 出售 Podletter 7x · 2025 Clique · 2026 Gatekeep + Attiteud",
+            "label.now": "現在",
+            "label.receipts": "業績",
+            "label.apps": "小應用",
+            "label.writing": "寫作",
+            "label.about": "關於",
+            "now.gatekeep": "創辦人可尋找合適的投資者、準備佐證資料。投資者可按自己的標準審核項目。",
+            "now.attiteud": "香港軟體集團，經營自家產品，並為私募股權基金投資的企業開發 AI 工具。",
+            "now.studio": "Attiteud 旗下的工作室，開發與收購軟體產品，並與創辦人合作拓展業務。",
+            "now.eighth": "協助航運團隊審核港口費用、向代理商付款並核對發票。",
+            "now.clique": "負責銷售與產品，開發空投與代幣發放工具。",
+            "rec.0": "在 elxa 推動新加坡港內船舶市場數位化。",
+            "rec.1": "AI 寫作工具 CopyScouts（14x），以及將電子報轉為 Podcast 的 Podletter（7x）。",
+            "rec.starter": "AI Starter 在 Product Hunt 排名第二。這套低程式碼工具能協助開發者推出 AI 產品。",
+            "rec.2": "在 Clique 兩年內發放的代幣價值。",
+            "about.certs": "AI4I · CrewAI · UX 設計 · IBMI · CDMS",
+            "about.stack": "TypeScript · React · Node · Python · Postgres · LLM 管線",
+            "about.site": "靜態網頁 · 系統字型 · 極簡 JS",
             "footer.copy": "© 蔡献安 · 台北",
             "footer.save": "保存名片",
             "nav.work": "作品 →",
@@ -264,6 +286,7 @@ const jsonLd = JSON.stringify({
         window.applyLang = function (lang) {
           cur = lang;
           document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
           document.querySelectorAll("[data-i18n]").forEach(function (el) {
             var k = el.getAttribute("data-i18n");
             var orig = el.getAttribute("data-i18n-orig");
@@ -271,8 +294,7 @@ const jsonLd = JSON.stringify({
               el.setAttribute("data-i18n-orig", el.textContent);
               orig = el.textContent;
             }
-            if (lang === "zh" && M.zh[k]) el.textContent = M.zh[k];
-            else el.textContent = orig;
+            el.textContent = lang === "zh" ? (el.dataset.zh || M.zh[k] || orig) : orig;
           });
           var b = document.querySelector(".lang");
           if (b) b.textContent = lang === "zh" ? "EN" : "繁中";

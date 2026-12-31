@@ -1,6 +1,6 @@
 ;(()=>{
  const files=['copyscouts.png','ai-starter.jpg','podletter.svg','attiteud.png','eighthmark.svg','gatekeep.svg']
- const titles=['AI writing · Sold','Low-code AI kit','Newsletters to audio · Sold','Company group','Maritime payments','Venture diligence','Software studio']
+ const titles=['AI writing · Sold','Low-code AI kit','Newsletters to audio · Sold','Software group','Maritime payments','Venture due diligence','Software studio']
  const codes=['SIN','HKG','TPE']
  const bg=['#ef815c','#a5bfe6','#93bca0','#e8b8cc','#70b5bb','#ffc05f','#c7bdec']
  const stamps=[],projects=$('#projects'),cards=[...projects.querySelectorAll('button')],citiesUI=[...document.querySelectorAll('.cities button')]
