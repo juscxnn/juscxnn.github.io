@@ -14,8 +14,8 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 
 const description =
   "I build software and get it distributed. Sales lead and product at Clique. Founder of Gatekeep and Attiteud, a holding company for small tech bets.";
-const ogImage = new URL("/og.png", Astro.site);
-const canonical = new URL("/about/", Astro.site);
+const ogImage = "https://www.justinxa.com/share/print-room-v1.jpg";
+const canonical = new URL("/about/", "https://www.justinxa.com");
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -47,13 +47,22 @@ const jsonLd = JSON.stringify({
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EC" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14140F" />
-    <meta property="og:title" content="About — Justin Chua" />
-    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Justin Chua" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:title" content="About — Justin Chua" />
+    <meta property="og:description" content={description} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Justin Chua. Singapore, Hong Kong and Taipei. A cargo ship passes the Singapore skyline at sunset." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About — Justin Chua" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Justin Chua. Singapore, Hong Kong and Taipei. A cargo ship passes the Singapore skyline at sunset." />
     <link rel="icon" type="image/svg+xml" href={favicon} />
     <script type="application/ld+json" set:html={jsonLd} />
     <script>

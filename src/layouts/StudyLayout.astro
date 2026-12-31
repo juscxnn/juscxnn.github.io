@@ -9,7 +9,8 @@ export interface Props {
 }
 
 const { title, description, jsonLd } = Astro.props;
-const ogImage = Astro.props.ogImage ?? new URL("/og.png", Astro.site);
+const ogImage = Astro.props.ogImage ?? "https://www.justinxa.com/share/print-room-v1.jpg";
+const canonical = new URL(Astro.url.pathname, "https://www.justinxa.com");
 ---
 
 <!doctype html>
@@ -19,17 +20,30 @@ const ogImage = Astro.props.ogImage ?? new URL("/og.png", Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} — Justin Chua</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={Astro.url} />
+    <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F1E9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17161A" />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content="Justin Chua" />
+    <meta property="og:type" content={Astro.url.pathname.replace(/\/$/, "") === "/studies" ? "website" : "article"} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={`${title} — Justin Chua`} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    {!Astro.props.ogImage && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Justin Chua. Singapore, Hong Kong and Taipei. A cargo ship passes the Singapore skyline at sunset." />
+        <meta name="twitter:image:alt" content="Justin Chua. Singapore, Hong Kong and Taipei. A cargo ship passes the Singapore skyline at sunset." />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} — Justin Chua`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     {
       jsonLd && (
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
