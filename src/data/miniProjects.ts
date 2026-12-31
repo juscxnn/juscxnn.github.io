@@ -12,8 +12,8 @@ export const miniProjects = [
   },
   {
     id: "games", name: "Oddball", width: 740, height: 493,
-    description: "Ten party games in your browser. Share a room code to play Dai Di with friends or trade your way across Market Isles.",
-    zh: "十款瀏覽器派對遊戲。分享房間代碼，和朋友玩大老二，或在 Market Isles 交換物資、建立城鎮。",
+    description: "Eleven games in your browser. Share a room code to play Singapore Mahjong or Dai Di with a friend and two bots.",
+    zh: "十一款瀏覽器派對遊戲。分享房間代碼，兩個人就能玩新加坡麻將或大老二，另外兩個座位由電腦補上。",
   },
   {
     id: "home", name: "Home", width: 620, height: 620,
