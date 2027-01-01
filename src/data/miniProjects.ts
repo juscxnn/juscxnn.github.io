@@ -30,4 +30,4 @@ export const miniProjects = [
     description: "I mapped Singapore’s Hokkien mee stalls. Find your favourite style, from smoky and dry to swimming in prawn stock.",
     zh: "我把新加坡的福建炒蝦麵攤位標在地圖上。想吃乾香有鍋氣的，或吸飽蝦湯的，都能找到。",
   },
-].map(project => ({ ...project, url: `https://${project.id}.justinxa.com/` }));
+].map(project => ({ ...project, url: `https://${project.id}.justinxa.com/?utm_source=portfolio` }));
